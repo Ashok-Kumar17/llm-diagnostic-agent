@@ -1,11 +1,13 @@
 # CAN Bus Diagnostic Assistant
+
+[![CI](https://github.com/Ashok-Kumar17/can-diagnostic-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashok-Kumar17/can-diagnostic-assistant/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![Anthropic](https://img.shields.io/badge/Anthropic-191919?style=flat&logo=anthropic&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 
 An LLM agent that diagnoses vehicle faults by reasoning over decoded CAN bus
 signals — not by chatting with documents.
-> Companion project: [can-telemetry-dashboard](https://github.com/Ashok-Kumar17/can-telemetry-dashboard) — a real-time async dashboard for *watching* CAN signals live as they happen, versus this project's after-the-fact diagnostic Q&A over a completed log.
+> Companion project: [Vehicle-Telemetry-Panel](https://github.com/Ashok-Kumar17/Vehicle-Telemetry-Panel) — a real-time async dashboard for *watching* CAN signals live as they happen, versus this project's after-the-fact diagnostic Q&A over a completed log.
 
 Ask a question in plain English
 ("why did the controller overheat fault occur?") and the model calls
@@ -39,7 +41,8 @@ CAN log (.log) + DBC file
         │           DTC fault extraction)
         ▼
   agent.py     -- provider-agnostic function-calling loop
-        │          (Anthropic or OpenAI -- picked via env var)
+        │          (Anthropic adapter + OpenAI-compatible adapter,
+        │           which also serves Groq -- picked via env var)
         ▼
   app.py / cli.py -- Streamlit chat UI or terminal chat loop
 ```

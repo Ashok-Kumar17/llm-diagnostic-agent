@@ -31,11 +31,13 @@ with st.sidebar:
     use_demo = st.checkbox("Use bundled demo data instead", value=not (dbc_file and log_file))
 
     st.divider()
-    has_key = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("OPENAI_API_KEY"))
+    has_key = any(
+        os.environ.get(k) for k in ("ANTHROPIC_API_KEY", "GROQ_API_KEY", "OPENAI_API_KEY")
+    )
     if has_key:
         st.success("API key detected in environment.")
     else:
-        st.error("No ANTHROPIC_API_KEY or OPENAI_API_KEY set. Set one and restart.")
+        st.error("No ANTHROPIC_API_KEY, GROQ_API_KEY or OPENAI_API_KEY set. Set one and restart.")
 
 
 @st.cache_resource(show_spinner="Decoding CAN log...")

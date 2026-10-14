@@ -12,8 +12,13 @@ repeat until the model returns plain text). This file isolates that
 difference into two small adapter classes so the orchestration logic
 (LLMAgent.ask) doesn't care which provider is behind it.
 
-Set ANTHROPIC_API_KEY or OPENAI_API_KEY as an environment variable depending
-on which provider you want to use.
+Three providers are supported through those two adapters:
+  * Anthropic                    -> AnthropicAdapter
+  * OpenAI                       -> OpenAIAdapter
+  * Groq (OpenAI-compatible API) -> OpenAIAdapter with Groq's base_url
+
+Set ANTHROPIC_API_KEY, GROQ_API_KEY or OPENAI_API_KEY as an environment
+variable; the first one found, in that order, picks the provider.
 """
 from __future__ import annotations
 
