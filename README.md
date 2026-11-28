@@ -1,4 +1,4 @@
-# CAN Bus Diagnostic Assistant
+# LLM Diagnostic Agent
 
 [![CI](https://github.com/Ashok-Kumar17/can-diagnostic-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashok-Kumar17/can-diagnostic-assistant/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
